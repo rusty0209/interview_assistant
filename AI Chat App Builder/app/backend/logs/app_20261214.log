@@ -1,0 +1,153 @@
+2026-12-14 17:56:28,237 - main - INFO - === Logging system initialized ===
+2026-12-14 17:56:28,238 - main - INFO - Log file: logs/app_20261214.log
+2026-12-14 17:56:28,238 - main - INFO - Log level: DEBUG
+2026-12-14 17:56:28,238 - main - INFO - Log date: 20261214
+2026-12-14 17:56:28,383 - main - INFO - Included router: routers.aihub.router
+2026-12-14 17:56:29,268 - main - INFO - Included router: routers.auth.router
+2026-12-14 17:56:29,274 - main - INFO - Included router: routers.health.router
+2026-12-14 17:56:29,400 - main - INFO - Included router: routers.mirror_commands.router
+2026-12-14 17:56:29,436 - main - INFO - Included router: routers.mirror_states.router
+2026-12-14 17:56:29,454 - main - INFO - Included router: routers.settings.router
+2026-12-14 17:56:29,480 - main - INFO - Included router: routers.storage.router
+2026-12-14 17:56:29,498 - main - INFO - Included router: routers.user.router
+2026-12-14 17:56:29,501 - main - INFO - === Application startup initiated ===
+2026-12-14 17:56:29,501 - main - INFO - === Application startup completed successfully ===
+2026-12-14 17:56:32,203 - core.config - DEBUG - Read dynamic attribute database_url from environment variable DATABASE_URL
+2026-12-14 17:56:32,204 - core.database - INFO - Using QueuePool for non-Lambda environment (pool_pre_ping=True, pool_size=5, max_overflow=5, pool_recycle=280s, pool_timeout=30s, pool_use_lifo=True)
+2026-12-14 17:56:32,314 - core.database - INFO - Database connection initialized successfully
+2026-12-14 17:56:32,546 - routers.auth - INFO - [token/exchange] Received platform token exchange request
+2026-12-14 17:56:32,547 - core.config - DEBUG - Read dynamic attribute oidc_issuer_url from environment variable OIDC_ISSUER_URL
+2026-12-14 17:56:32,547 - routers.auth - DEBUG - [token/exchange] Verifying token with issuer: https://auth.atoms.dev/api/v1/oidc/platform/tokens/verify
+2026-12-14 17:56:32,743 - httpcore.connection - DEBUG - connect_tcp.started host='auth.atoms.dev' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-14 17:56:32,745 - dependencies.auth - DEBUG - Authentication required for request GET /api/v1/auth/me
+2026-12-14 17:56:32,761 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7f83b57a31f0>
+2026-12-14 17:56:32,762 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x7f83b5b78740> server_hostname='auth.atoms.dev' timeout=5.0
+2026-12-14 17:56:32,781 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7f83b57a0460>
+2026-12-14 17:56:32,781 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-12-14 17:56:32,782 - httpcore.http11 - DEBUG - send_request_headers.complete
+2026-12-14 17:56:32,782 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-12-14 17:56:32,782 - httpcore.http11 - DEBUG - send_request_body.complete
+2026-12-14 17:56:32,782 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-12-14 17:56:32,847 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 15 Dec 2026 01:56:32 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a6a1d518ef38d829-LAX'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'req-arrive-time', b'1797299792832'), (b'req-cost-time', b'6'), (b'resp-start-time', b'1797299792839'), (b'x-envoy-upstream-service-time', b'5'), (b'x-mgx-request-id', b'd99993fe-0c3b-4aea-9261-4c77859f9810'), (b'x-request-id', b'd99993fe-0c3b-4aea-9261-4c77859f9810'), (b'x-response-time', b'0.001s'), (b'Content-Encoding', b'gzip')])
+2026-12-14 17:56:32,848 - httpx - INFO - HTTP Request: POST https://auth.atoms.dev/api/v1/oidc/platform/tokens/verify "HTTP/1.1 200 OK"
+2026-12-14 17:56:32,848 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-12-14 17:56:32,849 - httpcore.http11 - DEBUG - receive_response_body.complete
+2026-12-14 17:56:32,849 - httpcore.http11 - DEBUG - response_closed.started
+2026-12-14 17:56:32,849 - httpcore.http11 - DEBUG - response_closed.complete
+2026-12-14 17:56:32,849 - httpcore.connection - DEBUG - close.started
+2026-12-14 17:56:32,850 - httpcore.connection - DEBUG - close.complete
+2026-12-14 17:56:32,850 - routers.auth - DEBUG - [token/exchange] Issuer response status: 200
+2026-12-14 17:56:32,850 - routers.auth - DEBUG - [token/exchange] Issuer response body: {'success': True, 'data': {'email': 'rusty0209@gmail.com', 'exp': 1799865101, 'iat': 1797273101, 'pv': 0, 'user_id': 1689315}, 'message': 'Platform token verified', 'code': 0, 'timestamp': '2026-12-15T09:56:32.839047'}
+2026-12-14 17:56:32,850 - routers.auth - INFO - [token/exchange] Token verified, platform_user_id=1689315, email=rusty0209@gmail.com
+2026-12-14 17:56:32,850 - core.config - DEBUG - Read dynamic attribute admin_user_id from environment variable ADMIN_USER_ID
+2026-12-14 17:56:32,850 - routers.auth - INFO - [token/exchange] User verified: platform_user_id=1689315, role=admin
+2026-12-14 17:56:32,850 - services.auth - DEBUG - [DB_OP] Starting get_or_create_user - platform_sub: 1689315
+2026-12-14 17:56:33,197 - routers.auth - INFO - [token/exchange] Received platform token exchange request
+2026-12-14 17:56:33,198 - routers.auth - DEBUG - [token/exchange] Verifying token with issuer: https://auth.atoms.dev/api/v1/oidc/platform/tokens/verify
+2026-12-14 17:56:33,225 - httpcore.connection - DEBUG - connect_tcp.started host='auth.atoms.dev' port=443 local_address=None timeout=5.0 socket_options=None
+2026-12-14 17:56:33,244 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7f83b5f4c190>
+2026-12-14 17:56:33,244 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x7f83b5795440> server_hostname='auth.atoms.dev' timeout=5.0
+2026-12-14 17:56:33,254 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x7f83b5f4c910>
+2026-12-14 17:56:33,254 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2026-12-14 17:56:33,255 - httpcore.http11 - DEBUG - send_request_headers.complete
+2026-12-14 17:56:33,255 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2026-12-14 17:56:33,255 - httpcore.http11 - DEBUG - send_request_body.complete
+2026-12-14 17:56:33,255 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2026-12-14 17:56:33,321 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Tue, 15 Dec 2026 01:56:33 GMT'), (b'Content-Type', b'application/json'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'CF-Ray', b'a6a1d51bdfebb54d-LAX'), (b'CF-Cache-Status', b'DYNAMIC'), (b'Server', b'cloudflare'), (b'req-arrive-time', b'1797299793308'), (b'req-cost-time', b'7'), (b'resp-start-time', b'1797299793315'), (b'x-envoy-upstream-service-time', b'5'), (b'x-mgx-request-id', b'7c2ee3cf-a832-4fbc-a557-04a0524c46ed'), (b'x-request-id', b'7c2ee3cf-a832-4fbc-a557-04a0524c46ed'), (b'x-response-time', b'0.001s'), (b'Content-Encoding', b'gzip')])
+2026-12-14 17:56:33,322 - httpx - INFO - HTTP Request: POST https://auth.atoms.dev/api/v1/oidc/platform/tokens/verify "HTTP/1.1 200 OK"
+2026-12-14 17:56:33,322 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2026-12-14 17:56:33,322 - httpcore.http11 - DEBUG - receive_response_body.complete
+2026-12-14 17:56:33,323 - httpcore.http11 - DEBUG - response_closed.started
+2026-12-14 17:56:33,323 - httpcore.http11 - DEBUG - response_closed.complete
+2026-12-14 17:56:33,323 - httpcore.connection - DEBUG - close.started
+2026-12-14 17:56:33,323 - httpcore.connection - DEBUG - close.complete
+2026-12-14 17:56:33,323 - routers.auth - DEBUG - [token/exchange] Issuer response status: 200
+2026-12-14 17:56:33,323 - routers.auth - DEBUG - [token/exchange] Issuer response body: {'success': True, 'data': {'email': 'rusty0209@gmail.com', 'exp': 1799865101, 'iat': 1797273101, 'pv': 0, 'user_id': 1689315}, 'message': 'Platform token verified', 'code': 0, 'timestamp': '2026-12-15T09:56:33.314174'}
+2026-12-14 17:56:33,324 - routers.auth - INFO - [token/exchange] Token verified, platform_user_id=1689315, email=rusty0209@gmail.com
+2026-12-14 17:56:33,324 - routers.auth - INFO - [token/exchange] User verified: platform_user_id=1689315, role=admin
+2026-12-14 17:56:33,324 - services.auth - DEBUG - [DB_OP] Starting get_or_create_user - platform_sub: 1689315
+2026-12-14 17:56:35,296 - services.auth - DEBUG - [DB_OP] User lookup completed in 2.4455s - found: False
+2026-12-14 17:56:35,299 - services.auth - DEBUG - [DB_OP] User lookup completed in 1.9754s - found: False
+2026-12-14 17:56:35,417 - services.auth - DEBUG - [DB_OP] Starting user commit/refresh
+2026-12-14 17:56:35,896 - services.auth - DEBUG - [DB_OP] User commit/refresh completed in 0.4785s
+2026-12-14 17:56:35,896 - routers.auth - DEBUG - [token/exchange] User object for token issuance: id=1689315, email=rusty0209@gmail.com, role=admin
+2026-12-14 17:56:35,896 - core.config - DEBUG - Read dynamic attribute jwt_expire_minutes from environment variable JWT_EXPIRE_MINUTES
+2026-12-14 17:56:35,896 - core.config - DEBUG - Read dynamic attribute jwt_secret_key from environment variable JWT_SECRET_KEY
+2026-12-14 17:56:35,984 - core.config - DEBUG - Read dynamic attribute jwt_algorithm from environment variable JWT_ALGORITHM
+2026-12-14 17:56:35,991 - routers.auth - INFO - [token/exchange] Token issued successfully for user_id=1689315, expires_at=2027-01-14 01:56:35.896736+00:00
+2026-12-14 17:56:35,993 - services.auth - DEBUG - [DB_OP] Starting user commit/refresh
+2026-12-14 17:56:36,462 - services.auth - DEBUG - [DB_OP] User commit/refresh completed in 0.4693s
+2026-12-14 17:56:36,463 - routers.auth - DEBUG - [token/exchange] User object for token issuance: id=1689315, email=rusty0209@gmail.com, role=admin
+2026-12-14 17:56:36,463 - routers.auth - INFO - [token/exchange] Token issued successfully for user_id=1689315, expires_at=2027-01-14 01:56:36.463383+00:00
+2026-12-14 17:56:41,038 - dependencies.auth - DEBUG - Authentication required for request GET /api/v1/auth/me
+2026-12-14 17:57:34,100 - dependencies.auth - DEBUG - Authentication required for request GET /api/v1/auth/me
+2026-12-14 17:58:34,456 - main - INFO - === Logging system initialized ===
+2026-12-14 17:58:34,456 - main - INFO - Log file: logs/app_20261214.log
+2026-12-14 17:58:34,457 - main - INFO - Log level: DEBUG
+2026-12-14 17:58:34,458 - main - INFO - Log date: 20261214
+2026-12-14 17:58:34,560 - main - INFO - Included router: routers.aihub.router
+2026-12-14 17:58:35,398 - main - INFO - Included router: routers.auth.router
+2026-12-14 17:58:35,401 - main - INFO - Included router: routers.health.router
+2026-12-14 17:58:35,427 - main - INFO - Included router: routers.mirror_commands.router
+2026-12-14 17:58:35,446 - main - INFO - Included router: routers.mirror_states.router
+2026-12-14 17:58:35,458 - main - INFO - Included router: routers.settings.router
+2026-12-14 17:58:35,493 - main - INFO - Included router: routers.storage.router
+2026-12-14 17:58:35,513 - main - INFO - Included router: routers.user.router
+2026-12-14 17:58:35,516 - main - INFO - === Application startup initiated ===
+2026-12-14 17:58:35,516 - main - INFO - === Application startup completed successfully ===
+2026-12-14 17:58:41,704 - core.config - DEBUG - Read dynamic attribute jwt_secret_key from environment variable JWT_SECRET_KEY
+2026-12-14 17:58:41,979 - core.config - DEBUG - Read dynamic attribute jwt_algorithm from environment variable JWT_ALGORITHM
+2026-12-14 18:05:31,913 - main - INFO - === Logging system initialized ===
+2026-12-14 18:05:31,913 - main - INFO - Log file: logs/app_20261214.log
+2026-12-14 18:05:31,913 - main - INFO - Log level: DEBUG
+2026-12-14 18:05:31,913 - main - INFO - Log date: 20261214
+2026-12-14 18:05:32,020 - main - INFO - Included router: routers.aihub.router
+2026-12-14 18:05:32,941 - main - INFO - Included router: routers.auth.router
+2026-12-14 18:05:32,943 - main - INFO - Included router: routers.health.router
+2026-12-14 18:05:32,965 - main - INFO - Included router: routers.mirror_commands.router
+2026-12-14 18:05:32,982 - main - INFO - Included router: routers.mirror_states.router
+2026-12-14 18:05:32,996 - main - INFO - Included router: routers.settings.router
+2026-12-14 18:05:33,020 - main - INFO - Included router: routers.storage.router
+2026-12-14 18:05:33,038 - main - INFO - Included router: routers.user.router
+2026-12-14 18:05:33,041 - main - INFO - === Application startup initiated ===
+2026-12-14 18:05:33,041 - main - INFO - === Application startup completed successfully ===
+2026-12-14 18:05:35,715 - core.config - DEBUG - Read dynamic attribute jwt_secret_key from environment variable JWT_SECRET_KEY
+2026-12-14 18:05:35,801 - core.config - DEBUG - Read dynamic attribute jwt_algorithm from environment variable JWT_ALGORITHM
+2026-12-14 18:05:53,903 - core.config - DEBUG - Read dynamic attribute database_url from environment variable DATABASE_URL
+2026-12-14 18:05:53,904 - core.database - INFO - Using QueuePool for non-Lambda environment (pool_pre_ping=True, pool_size=5, max_overflow=5, pool_recycle=280s, pool_timeout=30s, pool_use_lifo=True)
+2026-12-14 18:05:54,036 - core.database - INFO - Database connection initialized successfully
+2026-12-14 18:08:00,408 - dependencies.auth - DEBUG - Authentication required for request GET /api/v1/auth/me
+2026-12-14 18:09:06,719 - dependencies.auth - DEBUG - Authentication required for request GET /api/v1/auth/me
+2026-12-14 18:10:10,824 - main - INFO - === Logging system initialized ===
+2026-12-14 18:10:10,824 - main - INFO - Log file: logs/app_20261214.log
+2026-12-14 18:10:10,826 - main - INFO - Log level: DEBUG
+2026-12-14 18:10:10,826 - main - INFO - Log date: 20261214
+2026-12-14 18:10:10,968 - main - INFO - Included router: routers.aihub.router
+2026-12-14 18:10:11,931 - main - INFO - Included router: routers.auth.router
+2026-12-14 18:10:11,936 - main - INFO - Included router: routers.health.router
+2026-12-14 18:10:11,960 - main - INFO - Included router: routers.mirror_commands.router
+2026-12-14 18:10:11,984 - main - INFO - Included router: routers.mirror_states.router
+2026-12-14 18:10:11,996 - main - INFO - Included router: routers.settings.router
+2026-12-14 18:10:12,024 - main - INFO - Included router: routers.storage.router
+2026-12-14 18:10:12,039 - main - INFO - Included router: routers.user.router
+2026-12-14 18:10:12,042 - main - INFO - === Application startup initiated ===
+2026-12-14 18:10:12,042 - main - INFO - === Application startup completed successfully ===
+2026-12-14 18:10:18,376 - core.config - DEBUG - Read dynamic attribute jwt_secret_key from environment variable JWT_SECRET_KEY
+2026-12-14 18:10:18,586 - core.config - DEBUG - Read dynamic attribute jwt_algorithm from environment variable JWT_ALGORITHM
+2026-12-14 18:10:51,524 - dependencies.auth - DEBUG - Authentication required for request GET /api/v1/auth/me
+2026-12-14 18:13:52,068 - main - INFO - === Logging system initialized ===
+2026-12-14 18:13:52,068 - main - INFO - Log file: logs/app_20261214.log
+2026-12-14 18:13:52,069 - main - INFO - Log level: DEBUG
+2026-12-14 18:13:52,069 - main - INFO - Log date: 20261214
+2026-12-14 18:13:52,200 - main - INFO - Included router: routers.aihub.router
+2026-12-14 18:13:53,118 - main - INFO - Included router: routers.auth.router
+2026-12-14 18:13:53,121 - main - INFO - Included router: routers.health.router
+2026-12-14 18:13:53,176 - main - INFO - Included router: routers.mirror_commands.router
+2026-12-14 18:13:53,200 - main - INFO - Included router: routers.mirror_states.router
+2026-12-14 18:13:53,214 - main - INFO - Included router: routers.settings.router
+2026-12-14 18:13:53,270 - main - INFO - Included router: routers.storage.router
+2026-12-14 18:13:53,287 - main - INFO - Included router: routers.user.router
+2026-12-14 18:13:53,291 - main - INFO - === Application startup initiated ===
+2026-12-14 18:13:53,291 - main - INFO - === Application startup completed successfully ===
+2026-12-14 18:13:56,581 - core.config - DEBUG - Read dynamic attribute jwt_secret_key from environment variable JWT_SECRET_KEY
+2026-12-14 18:13:56,683 - core.config - DEBUG - Read dynamic attribute jwt_algorithm from environment variable JWT_ALGORITHM

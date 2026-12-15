@@ -1,0 +1,36 @@
+{
+  "title": "mirror_states",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "state_json": {
+      "type": "string",
+      "format": "text"
+    },
+    "desktop_seen_at": {
+      "type": "integer"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "System-managed owner user ID"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    }
+  },
+  "required": [
+    "id",
+    "state_json",
+    "user_id"
+  ],
+  "create_only": true
+}

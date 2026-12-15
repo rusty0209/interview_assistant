@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 66 24% 90%;
+    --foreground: 0 0% 8%;
+    --card: 80 20% 96%;
+    --card-foreground: 0 0% 8%;
+    --popover: 80 20% 96%;
+    --popover-foreground: 0 0% 8%;
+    --primary: 0 0% 8%;
+    --primary-foreground: 66 24% 92%;
+    --secondary: 66 14% 84%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 66 14% 84%;
+    --muted-foreground: 40 4% 40%;
+    --accent: 351 85% 63%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 60 8% 78%;
+    --input: 60 8% 78%;
+    --ring: 351 85% 63%;
+    --radius: 1rem;
+
+    --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Libre Caslon Text', ui-serif, Georgia, serif;
+    --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --shadow-2xs: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+    --shadow-xs: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+    --shadow-sm: 0 2px 8px -2px rgb(0 0 0 / 0.08);
+    --shadow: 0 4px 16px -4px rgb(0 0 0 / 0.10);
+    --shadow-md: 0 8px 24px -6px rgb(0 0 0 / 0.12);
+    --shadow-lg: 0 16px 40px -8px rgb(0 0 0 / 0.16);
+    --shadow-xl: 0 24px 64px -12px rgb(0 0 0 / 0.20);
+    --shadow-2xl: 0 40px 96px -16px rgb(0 0 0 / 0.28);
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 66 24% 90%;
+    --card: 0 0% 12%;
+    --card-foreground: 66 24% 90%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 66 24% 90%;
+    --primary: 66 24% 90%;
+    --primary-foreground: 0 0% 8%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 66 24% 90%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 66 8% 62%;
+    --accent: 351 85% 63%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 351 85% 63%;
+
+    --shadow-2xs: 0 1px 2px 0 rgb(0 0 0 / 0.20);
+    --shadow-xs: 0 1px 3px 0 rgb(0 0 0 / 0.30);
+    --shadow-sm: 0 2px 8px -2px rgb(0 0 0 / 0.40);
+    --shadow: 0 4px 16px -4px rgb(0 0 0 / 0.50);
+    --shadow-md: 0 8px 24px -6px rgb(0 0 0 / 0.55);
+    --shadow-lg: 0 16px 40px -8px rgb(0 0 0 / 0.60);
+    --shadow-xl: 0 24px 64px -12px rgb(0 0 0 / 0.70);
+    --shadow-2xl: 0 40px 96px -16px rgb(0 0 0 / 0.80);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[12px] font-medium uppercase tracking-[0.14em] text-muted-foreground;
+  }
+  .answer-md p {
+    @apply mb-3 last:mb-0;
+  }
+  .answer-md ul,
+  .answer-md ol {
+    @apply mb-3 space-y-1.5 pl-5;
+  }
+  .answer-md ul {
+    @apply list-disc;
+  }
+  .answer-md ol {
+    @apply list-decimal;
+  }
+  .answer-md strong {
+    @apply font-semibold text-[#F4F6F1];
+  }
+  .answer-md code {
+    @apply rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.85em];
+  }
+  .answer-md pre {
+    @apply mb-3 overflow-x-auto rounded-xl bg-white/5 p-3 font-mono text-sm;
+  }
+  .answer-md pre code {
+    @apply bg-transparent p-0;
+  }
+  .answer-md h1,
+  .answer-md h2,
+  .answer-md h3 {
+    @apply mb-2 mt-3 text-base font-semibold;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mic-pulse {
+    animation: mic-pulse 1.4s ease-out infinite;
+  }
+  .caret-blink {
+    animation: caret-blink 1s steps(2, start) infinite;
+  }
+}
+
+@keyframes mic-pulse {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--accent) / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 10px hsl(var(--accent) / 0);
+  }
+}
+
+@keyframes caret-blink {
+  to {
+    visibility: hidden;
+  }
+}

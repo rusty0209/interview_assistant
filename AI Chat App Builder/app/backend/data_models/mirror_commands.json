@@ -1,0 +1,40 @@
+{
+  "title": "mirror_commands",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "command": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "string",
+      "format": "text"
+    },
+    "status": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "System-managed owner user ID"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    }
+  },
+  "required": [
+    "id",
+    "command",
+    "status",
+    "user_id"
+  ],
+  "create_only": true
+}

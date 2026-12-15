@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "results": [
+    {
+      "status": "success",
+      "filename": "logo-mark.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1688321/2026-12-14/4kp733qcaneq/logo-mark.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1688321/2026-12-14/4kp733qcaneq/logo-mark.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1688321/2026-12-14/4kp733qcaneq/logo-mark.png",
+      "requested_size": "1024x1024",
+      "size": "1024x1024",
+      "size_adjustments": []
+    }
+  ],
+  "success_count": 1,
+  "failed_count": 0,
+  "running_count": 0,
+  "message": "Generated 1/1 images total"
+}
